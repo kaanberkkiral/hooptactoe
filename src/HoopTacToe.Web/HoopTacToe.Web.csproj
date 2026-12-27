@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>2161c91f-e38c-4c30-9123-9b668fe9eaa6</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AspNetCore.HealthChecks.SqlServer" />
+    <!-- Needed by `dotnet ef` when Web is the startup project. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HoopTacToe.Application\HoopTacToe.Application.csproj" />
+    <ProjectReference Include="..\HoopTacToe.Domain\HoopTacToe.Domain.csproj" />
+    <ProjectReference Include="..\HoopTacToe.Infrastructure\HoopTacToe.Infrastructure.csproj" />
+    <ProjectReference Include="..\HoopTacToe.Persistence\HoopTacToe.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Portraits cropped from Commons photos (tools/crop_portrait_photos.py), served only by the match photo proxy. -->
+    <Content Include="Portraits\*.webp" CopyToPublishDirectory="PreserveNewest" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+</Project>

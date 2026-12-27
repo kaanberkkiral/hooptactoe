@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET (from global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore HoopTacToe.sln
+
+      - name: Build
+        run: dotnet build HoopTacToe.sln --no-restore --configuration Release
+
+      - name: Download NBA dataset (pinned commit, ~6.6 MB)
+        run: python3 tools/download_dataset.py data/raw
+
+      - name: Browser and certificate for the browser tests
+        run: |
+          dotnet dev-certs https
+          pwsh tests/HoopTacToe.Integration.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+
+      - name: Test (with code coverage)
+        env:
+          HOOPTACTOE_REQUIRE_DATASET: "true"
+          HOOPTACTOE_REQUIRE_BROWSER: "true"
+        run: >
+          dotnet test HoopTacToe.sln --no-build --configuration Release --logger trx --results-directory TestResults
+          --settings coverage.runsettings
+
+      - name: Coverage report
+        if: always()
+        run: |
+          dotnet tool restore
+          dotnet reportgenerator -reports:"TestResults/**/*.cobertura.xml" -targetdir:TestResults/coverage -reporttypes:"Html;MarkdownSummaryGithub;TextSummary"
+          cat TestResults/coverage/Summary.txt
+          cat TestResults/coverage/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults

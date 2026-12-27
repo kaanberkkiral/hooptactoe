@@ -1,0 +1,5 @@
+player,player_id,team,season,lg,replaced
+Gary Payton,paytoga01,West,1994,NBA,FALSE
+Goran Dragić,dragigo01,East,2018,NBA,TRUE
+Bench Guy,benchgu01,East,1975,ABA,FALSE
+Aba Only,abaonly01,East,1972,ABA,FALSE

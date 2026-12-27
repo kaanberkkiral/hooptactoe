@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HoopTacToe Mockups</title>
+<style>
+  :root{
+    --bg:#0F1A2E; --panel:#17243D; --panel2:#1E2E4C; --line:#2C3F63;
+    --text:#EEF2F8; --muted:#93A3BF; --accent:#F28C28; --accent2:#FFB061;
+    --x:#4EA3FF; --o:#F28C28; --ok:#34C38F; --bad:#F0565B; --neutral:#5B6B87;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0b1322;font-family:Inter,"DejaVu Sans",sans-serif;color:var(--text)}
+  .screen{width:1280px;height:800px;background:var(--bg);position:relative;overflow:hidden;margin:0 auto 40px;display:flex;flex-direction:column}
+  .screen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% -10%,rgba(242,140,40,.16),transparent 45%),radial-gradient(circle at 0% 110%,rgba(78,163,255,.12),transparent 45%);pointer-events:none}
+  .topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid var(--line);position:relative}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.3px}
+  .ball{width:28px;height:28px;border-radius:50%;background:var(--accent);position:relative;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18)}
+  .ball::before,.ball::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #7a3d06}
+  .ball::before{clip-path:inset(0 48% 0 48%)}
+  .ball::after{border-left:none;border-right:none;transform:scaleX(.45)}
+  .logo b{color:var(--accent)}
+  .nav{display:flex;gap:22px;color:var(--muted);font-size:14px;align-items:center}
+  .nav .user{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .content{flex:1;position:relative;padding:32px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid transparent}
+  .btn.primary{background:var(--accent);color:#1b1004}
+  .btn.ghost{border-color:var(--line);color:var(--text);background:var(--panel)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+  .label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .input{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:15px}
+  .input.filled{color:var(--text)}
+  .note{position:absolute;right:24px;bottom:18px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  .tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  /* auth */
+  .auth{display:grid;grid-template-columns:1.1fr 1fr;height:100%}
+  .hero{padding:72px 64px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+  .hero h1{font-size:46px;line-height:1.08;letter-spacing:-1px}
+  .hero h1 span{color:var(--accent)}
+  .hero p{color:var(--muted);font-size:17px;line-height:1.55;max-width:470px}
+  .mini-board{display:grid;grid-template-columns:repeat(3,64px);gap:8px;margin-top:10px}
+  .mini-board div{height:64px;border-radius:10px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:30px;font-weight:800}
+  .form{margin:auto;width:420px;padding:36px;display:flex;flex-direction:column;gap:16px}
+  .form h2{font-size:26px}
+  .form .sub{color:var(--muted);font-size:14px;margin-top:-8px}
+  .field{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted);font-weight:600}
+  .err{color:var(--bad);font-size:12px;font-weight:600}
+  .link{color:var(--accent2);font-weight:600}
+  /* menu */
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+  .mode{padding:24px;display:flex;flex-direction:column;gap:14px;min-height:330px}
+  .mode.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(242,140,40,.35)}
+  .mode h3{font-size:24px}
+  .mode ul{list-style:none;display:flex;flex-direction:column;gap:9px;color:var(--muted);font-size:14px}
+  .mode li::before{content:"●";color:var(--accent);font-size:9px;margin-right:9px;vertical-align:2px}
+  .rp{margin-top:auto;display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:14px}
+  .rp b{font-size:26px}
+  /* match */
+  .match{display:grid;grid-template-columns:600px 1fr;gap:28px;height:100%}
+  .players{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:72px;border-bottom:1px solid var(--line);position:relative}
+  .pl{display:flex;align-items:center;gap:12px}
+  .mark{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:22px}
+  .mark.x{background:rgba(78,163,255,.15);color:var(--x);border:1px solid rgba(78,163,255,.5)}
+  .mark.o{background:rgba(242,140,40,.15);color:var(--o);border:1px solid rgba(242,140,40,.5)}
+  .pl small{display:block;color:var(--muted);font-size:12px}
+  .center{text-align:center}
+  .center .mode-tag{background:var(--panel2);color:var(--accent2)}
+  .board{display:grid;grid-template-columns:110px repeat(3,148px);grid-template-rows:72px repeat(3,148px);gap:8px}
+  .th{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;padding:4px}
+  .th b{font-size:16px;color:var(--text);letter-spacing:.04em}
+  .corner{background:transparent;border:none}
+  .cell{border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;position:relative;font-size:72px;font-weight:900}
+  .cell.x{color:var(--x);background:rgba(78,163,255,.08)}
+  .cell.o{color:var(--o);background:rgba(242,140,40,.08)}
+  .cell.neutral{background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 10px,#1a2843 10px,#1a2843 20px);color:var(--neutral);font-size:13px;font-weight:700}
+  .cell.active{border:2px solid var(--accent);box-shadow:0 0 0 6px rgba(242,140,40,.15)}
+  .cell .who{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
+  .cell.win{box-shadow:0 0 0 3px var(--x) inset}
+  .q{padding:26px;display:flex;flex-direction:column;gap:16px;height:100%}
+  .q h3{font-size:22px;line-height:1.3}
+  .q h3 em{font-style:normal;color:var(--accent2)}
+  .timer{display:flex;align-items:center;gap:12px}
+  .bar{flex:1;height:10px;border-radius:99px;background:var(--panel2);overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+  .secs{font-weight:800;font-size:22px;width:48px;text-align:right}
+  .opts{display:grid;gap:10px}
+  .opt{height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);display:flex;align-items:center;padding:0 16px;gap:12px;font-weight:600;font-size:16px}
+  .opt .k{width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:13px;color:var(--muted)}
+  .opt.wrong{border-color:var(--bad);background:rgba(240,86,91,.12);color:#ffc9cb}
+  .opt.dis{opacity:.45}
+  .banner{border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center}
+  .banner.bad{background:rgba(240,86,91,.12);border:1px solid rgba(240,86,91,.5);color:#ffc9cb}
+  .banner.info{background:rgba(78,163,255,.1);border:1px solid rgba(78,163,255,.4);color:#cfe5ff}
+  .photo{width:100%;height:170px;border-radius:12px;background:linear-gradient(180deg,#24365a,#1a2843);display:grid;place-items:center;border:1px solid var(--line)}
+  .sil{width:70px;height:70px}
+  .cell .sil{width:54px;height:54px;opacity:.85}
+  .suggest{border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden;margin-top:-8px}
+  .suggest div{padding:12px 16px;font-size:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+  .suggest div:first-child{border-top:none;background:rgba(242,140,40,.12)}
+  .suggest small{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+  td{padding:12px 16px;border-bottom:1px solid var(--line)}
+  tr.me td{background:rgba(242,140,40,.1)}
+  .tabs{display:flex;gap:8px}
+  .tabs span{padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--muted);font-weight:600}
+  .tabs span.on{background:var(--accent);color:#1b1004;border-color:var(--accent)}
+  .w{color:var(--ok);font-weight:700}.l{color:var(--bad);font-weight:700}.d{color:var(--muted);font-weight:700}
+  .stat{padding:18px;display:flex;flex-direction:column;gap:4px}
+  .stat b{font-size:28px}
+  .spinner{width:120px;height:120px;border-radius:50%;border:10px solid var(--panel2);border-top-color:var(--accent);margin:0 auto}
+  .overlay{position:absolute;inset:0;background:rgba(10,16,30,.72);display:grid;place-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="sil" viewBox="0 0 64 64"><circle cx="32" cy="22" r="12" fill="#6F82A6"/><path d="M10 60c2-14 11-22 22-22s20 8 22 22z" fill="#6F82A6"/></symbol>
+</svg>
+
+<!-- 1 LOGIN -->
+<section class="screen" id="s01_login">
+  <div class="auth">
+    <div class="hero">
+      <div class="logo"><div class="ball"></div><span>Hoop<b>Tac</b>Toe</span></div>
+      <h1>Know the game.<br>Claim the <span>grid.</span></h1>
+      <p>Answer NBA questions faster than your opponent. Name a player who played for both teams, claim the cell, and complete a line.</p>
+      <div class="mini-board">
+        <div style="color:var(--x)">X</div><div></div><div style="color:var(--o)">O</div>
+        <div></div><div style="color:var(--x)">X</div><div style="color:var(--o)">O</div>
+        <div></div><div></div><div style="color:var(--x)">X</div>
+      </div>
+    </div>
+    <div style="display:flex">
+      <div class="card form">
+        <h2>Log in</h2>
+        <div class="sub">Welcome back. Log in to play ranked matches.</div>
+        <div class="field">Username or e-mail<div class="input filled">kaanbk</div></div>
+        <div class="field">Password<div class="input filled">••••••••••</div></div>
+        <div class="btn primary">Log in</div>
+        <div style="font-size:14px;color:var(--muted);text-align:center">New here? <span class="link">Create an account</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">UC-02 · Log In</div>
+</section>
+
+<!-- 2 REGISTER -->
+<section class="screen" id="s02_register">
+  <div class="auth">
+    <div class="hero">
+      <div class="logo"><div class="ball"></div><span>Hoop<b>Tac</b>Toe</span></div>
+      <h1>Create your<br><span>player card.</span></h1>
+      <p>Every account starts with 1000 rating points in each difficulty mode. Your username is shown to opponents and on the leaderboard.</p>
+    </div>
+    <div style="display:flex">
+      <div class="card form">
+        <h2>Create account</h2>
+        <div class="field">Username<div class="input filled">kaanbk</div></div>
+        <div class="field">E-mail<div class="input filled">kaan@example.com</div></div>
+        <div class="field">Password<div class="input filled">••••••</div><span class="err">Password must be at least 8 characters.</span></div>
+        <div class="field">Repeat password<div class="input filled">••••••</div></div>
+        <div class="btn primary">Create account</div>
+        <div style="font-size:14px;color:var(--muted);text-align:center">Already registered? <span class="link">Log in</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">UC-01 · Register Account (validation error shown)</div>
+</section>
+
+<!-- 3 MAIN MENU -->
+<section class="screen" id="s03_main_menu">
+  <div class="topbar">
+    <div class="logo"><div class="ball"></div><span>Hoop<b>Tac</b>Toe</span></div>
+    <div class="nav"><span style="color:var(--text);font-weight:700">Play</span><span>Leaderboard</span><span>Profile</span><span class="user"><span class="avatar">KB</span>kaanbk</span><span>Log out</span></div>
+  </div>
+  <div class="content">
+    <div class="label">Choose a difficulty</div>
+    <h2 style="font-size:30px;margin-top:6px">Ready for a match?</h2>
+    <div class="modes">
+      <div class="card mode">
+        <span class="tag" style="background:rgba(52,195,143,.15);color:var(--ok);align-self:start">EASY</span>
+        <h3>Face the photo</h3>
+        <ul><li>Player photos shown on the grid</li><li>4 options, one correct answer</li><li>10 seconds per question</li><li>A wrong answer locks you out</li></ul>
+        <div class="rp"><div><div class="label">Rating</div><b>1120</b></div><span style="color:var(--muted);font-size:13px">14W · 3D · 6L</span></div>
+      </div>
+      <div class="card mode sel">
+        <span class="tag" style="background:rgba(242,140,40,.15);color:var(--accent2);align-self:start">MEDIUM</span>
+        <h3>Know your rosters</h3>
+        <ul><li>No photos on the grid</li><li>5 options, one correct answer</li><li>10 seconds per question</li><li>A wrong answer locks you out</li></ul>
+        <div class="rp"><div><div class="label">Rating</div><b>1045</b></div><span style="color:var(--muted);font-size:13px">8W · 2D · 5L</span></div>
+      </div>
+      <div class="card mode">
+        <span class="tag" style="background:rgba(240,86,91,.15);color:#ff9a9d;align-self:start">HARD</span>
+        <h3>Type it out</h3>
+        <ul><li>No photos, no options</li><li>Type the name, auto-correct helps</li><li>Any valid player is accepted</li><li>20 seconds per question</li></ul>
+        <div class="rp"><div><div class="label">Rating</div><b>1000</b></div><span style="color:var(--muted);font-size:13px">No matches yet</span></div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:26px"><div class="btn primary" style="width:320px;height:54px;font-size:17px">Find Match · Medium</div></div>
+  </div>
+  <div class="note">UC-04 · Select Difficulty Mode</div>
+</section>
+
+<!-- 4 MATCHMAKING -->
+<section class="screen" id="s04_matchmaking">
+  <div class="topbar">
+    <div class="logo"><div class="ball"></div><span>Hoop<b>Tac</b>Toe</span></div>
+    <div class="nav"><span class="user"><span class="avatar">KB</span>kaanbk</span></div>
+  </div>
+  <div class="content" style="display:grid;place-items:center">
+    <div class="card" style="width:520px;padding:44px;text-align:center;display:flex;flex-direction:column;gap:20px">
+      <div class="spinner"></div>
+      <h2 style="font-size:28px">Searching for an opponent…</h2>
+      <div style="color:var(--muted)">Mode: <b style="color:var(--accent2)">Medium</b> · Your rating: <b style="color:var(--text)">1045</b></div>
+      <div style="font-size:40px;font-weight:800;letter-spacing:.04em">00:14</div>
+      <div style="color:var(--muted);font-size:14px">We look for an opponent with a similar rating. The search range widens over time.</div>
+      <div class="btn ghost" style="align-self:center;width:200px">Cancel</div>
+    </div>
+  </div>
+  <div class="note">UC-05 · Find Match / UC-06 · Cancel Matchmaking</div>
+</section>
+
+<!-- 5 COUNTDOWN -->
+<section class="screen" id="s05_match_countdown">
+  <div class="players">
+    <div class="pl"><div class="mark x">X</div><div><b>kaanbk</b><small>Rating 1120</small></div></div>
+    <div class="center"><span class="tag mode-tag">EASY · RANKED</span><div style="font-size:13px;color:var(--muted);margin-top:4px">Cell 0 / 9</div></div>
+    <div class="pl" style="flex-direction:row-reverse;text-align:right"><div class="mark o">O</div><div><b>hoopfan23</b><small>Rating 1098</small></div></div>
+  </div>
+  <div class="content">
+    <div class="match">
+      <div class="board">
+        <div class="th corner"></div>
+        <div class="th"><b>CLE</b>Cavaliers</div><div class="th"><b>BKN</b>Nets</div><div class="th"><b>CHI</b>Bulls</div>
+        <div class="th"><b>LAL</b>Lakers</div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div>
+        <div class="th"><b>BOS</b>Celtics</div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div>
+        <div class="th"><b>MIA</b>Heat</div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div>
+      </div>
+      <div class="card q" style="justify-content:center;align-items:center;text-align:center">
+        <div class="label">Match found</div>
+        <div style="font-size:110px;font-weight:900;color:var(--accent);line-height:1">5</div>
+        <h3>First question in 5 seconds</h3>
+        <div style="color:var(--muted);font-size:14px;max-width:360px;line-height:1.5">Both players answer at the same time. The first correct answer claims the cell. Complete a line to win.</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">UC-07 · Play Match (countdown)</div>
+</section>
+
+<!-- 6 EASY QUESTION -->
+<section class="screen" id="s06_match_easy">
+  <div class="players">
+    <div class="pl"><div class="mark x">X</div><div><b>kaanbk</b><small>2 cells</small></div></div>
+    <div class="center"><span class="tag mode-tag">EASY · RANKED</span><div style="font-size:13px;color:var(--muted);margin-top:4px">Cell 4 / 9</div></div>
+    <div class="pl" style="flex-direction:row-reverse;text-align:right"><div class="mark o">O</div><div><b>hoopfan23</b><small>1 cell</small></div></div>
+  </div>
+  <div class="content">
+    <div class="match">
+      <div class="board">
+        <div class="th corner"></div>
+        <div class="th"><b>CLE</b>Cavaliers</div><div class="th"><b>BKN</b>Nets</div><div class="th"><b>CHI</b>Bulls</div>
+        <div class="th"><b>LAL</b>Lakers</div><div class="cell active"><svg class="sil" style="width:70px;height:70px"><use href="#sil"/></svg><span class="who">Who is this?</span></div><div class="cell x">X</div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div>
+        <div class="th"><b>BOS</b>Celtics</div><div class="cell o">O</div><div class="cell x">X</div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div>
+        <div class="th"><b>MIA</b>Heat</div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div><div class="cell"><svg class="sil"><use href="#sil"/></svg></div>
+      </div>
+      <div class="card q">
+        <div class="timer"><div class="bar"><i style="width:70%"></i></div><div class="secs">7s</div></div>
+        <div class="photo"><svg class="sil" style="width:110px;height:110px"><use href="#sil"/></svg></div>
+        <h3>This player played for the <em>Lakers</em> and the <em>Cavaliers</em>. Who is he?</h3>
+        <div class="opts">
+          <div class="opt"><span class="k">A</span>Kobe Bryant</div>
+          <div class="opt"><span class="k">B</span>LeBron James</div>
+          <div class="opt"><span class="k">C</span>Kyrie Irving</div>
+          <div class="opt"><span class="k">D</span>Anthony Davis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">UC-09 · Answer Cell Question (Easy: photo + 4 options)</div>
+</section>
+
+<!-- 7 MEDIUM QUESTION, LOCKED -->
+<section class="screen" id="s07_match_medium_wrong">
+  <div class="players">
+    <div class="pl"><div class="mark x">X</div><div><b>kaanbk</b><small>2 cells</small></div></div>
+    <div class="center"><span class="tag mode-tag">MEDIUM · RANKED</span><div style="font-size:13px;color:var(--muted);margin-top:4px">Cell 6 / 9</div></div>
+    <div class="pl" style="flex-direction:row-reverse;text-align:right"><div class="mark o">O</div><div><b>hoopfan23</b><small>2 cells</small></div></div>
+  </div>
+  <div class="content">
+    <div class="match">
+      <div class="board">
+        <div class="th corner"></div>
+        <div class="th"><b>CLE</b>Cavaliers</div><div class="th"><b>BKN</b>Nets</div><div class="th"><b>CHI</b>Bulls</div>
+        <div class="th"><b>LAL</b>Lakers</div><div class="cell o">O</div><div class="cell x">X</div><div class="cell neutral">NO ANSWER</div>
+        <div class="th"><b>BOS</b>Celtics</div><div class="cell o">O</div><div class="cell x">X</div><div class="cell"></div>
+        <div class="th"><b>MIA</b>Heat</div><div class="cell active"></div><div class="cell"></div><div class="cell"></div>
+      </div>
+      <div class="card q">
+        <div class="timer"><div class="bar"><i style="width:50%"></i></div><div class="secs">5s</div></div>
+        <h3>Who played for both the <em>Heat</em> and the <em>Cavaliers</em>?</h3>
+        <div class="opts">
+          <div class="opt dis"><span class="k">A</span>Chris Bosh</div>
+          <div class="opt wrong"><span class="k">B</span>Kyrie Irving</div>
+          <div class="opt dis"><span class="k">C</span>LeBron James</div>
+          <div class="opt dis"><span class="k">D</span>Jimmy Butler</div>
+          <div class="opt dis"><span class="k">E</span>Kevin Love</div>
+        </div>
+        <div class="banner bad">✕ Wrong answer. You cannot answer this question again unless your opponent also answers wrong.</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">UC-09 · Answer Cell Question (Medium: 5 options, wrong answer locks the player)</div>
+</section>
+
+<!-- 8 HARD QUESTION -->
+<section class="screen" id="s08_match_hard">
+  <div class="players">
+    <div class="pl"><div class="mark x">X</div><div><b>kaanbk</b><small>1 cell</small></div></div>
+    <div class="center"><span class="tag mode-tag" style="color:#ff9a9d">HARD · RANKED</span><div style="font-size:13px;color:var(--muted);margin-top:4px">Cell 3 / 9</div></div>
+    <div class="pl" style="flex-direction:row-reverse;text-align:right"><div class="mark o">O</div><div><b>hoopfan23</b><small>1 cell</small></div></div>
+  </div>
+  <div class="content">
+    <div class="match">
+      <div class="board">
+        <div class="th corner"></div>
+        <div class="th"><b>CLE</b>Cavaliers</div><div class="th"><b>BKN</b>Nets</div><div class="th"><b>CHI</b>Bulls</div>
+        <div class="th"><b>LAL</b>Lakers</div><div class="cell x">X<span class="who">LeBron James</span></div><div class="cell o">O<span class="who">D'Angelo Russell</span></div><div class="cell"></div>
+        <div class="th"><b>BOS</b>Celtics</div><div class="cell"></div><div class="cell active"></div><div class="cell"></div>
+        <div class="th"><b>MIA</b>Heat</div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      </div>
+      <div class="card q">
+        <div class="timer"><div class="bar"><i style="width:65%"></i></div><div class="secs">13s</div></div>
+        <h3>Name a player who played for both the <em>Celtics</em> and the <em>Nets</em>.</h3>
+        <div class="field" style="margin-top:4px">Your answer<div class="input filled" style="border-color:var(--accent);font-size:17px">Kevin Garnet<span style="width:2px;height:22px;background:var(--accent);margin-left:2px"></span></div></div>
+        <div class="suggest">
+          <div><span>Kevin Garnett</span><small>press Enter</small></div>
+          <div><span>Kevin Gamble</span><small></small></div>
+        </div>
+        <div class="banner info">ⓘ Small spelling mistakes are corrected automatically. If two names are similar, you choose the one you mean.</div>
+        <div class="btn primary" style="margin-top:auto">Submit answer</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">UC-09 · Answer Cell Question (Hard: free text + auto-correction)</div>
+</section>
+
+<!-- 9 RESULT -->
+<section class="screen" id="s09_match_result">
+  <div class="players">
+    <div class="pl"><div class="mark x">X</div><div><b>kaanbk</b><small>Winner</small></div></div>
+    <div class="center"><span class="tag mode-tag">EASY · RANKED</span><div style="font-size:13px;color:var(--muted);margin-top:4px">Finished after 7 cells</div></div>
+    <div class="pl" style="flex-direction:row-reverse;text-align:right"><div class="mark o">O</div><div><b>hoopfan23</b><small>2 cells</small></div></div>
+  </div>
+  <div class="content">
+    <div class="match">
+      <div class="board">
+        <div class="th corner"></div>
+        <div class="th"><b>CLE</b>Cavaliers</div><div class="th"><b>BKN</b>Nets</div><div class="th"><b>CHI</b>Bulls</div>
+        <div class="th"><b>LAL</b>Lakers</div><div class="cell x win">X</div><div class="cell x">X</div><div class="cell o">O</div>
+        <div class="th"><b>BOS</b>Celtics</div><div class="cell o">O</div><div class="cell x win">X</div><div class="cell neutral">NO ANSWER</div>
+        <div class="th"><b>MIA</b>Heat</div><div class="cell"></div><div class="cell"></div><div class="cell x win">X</div>
+      </div>
+      <div class="card q" style="text-align:center;align-items:center;justify-content:center;gap:18px">
+        <div class="label">Match result</div>
+        <div style="font-size:64px;font-weight:900;color:var(--ok);line-height:1">YOU WIN</div>
+        <div style="color:var(--muted)">Diagonal line completed</div>
+        <div class="card" style="background:var(--panel2);padding:18px 26px;display:flex;gap:30px">
+          <div><div class="label">Rating</div><div style="font-size:26px;font-weight:800">1120 → <span style="color:var(--ok)">1140</span></div></div>
+          <div><div class="label">Change</div><div style="font-size:26px;font-weight:800;color:var(--ok)">+20</div></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:6px"><div class="btn primary" style="width:180px">Play Again</div><div class="btn ghost" style="width:180px">Main Menu</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">UC-11 · View Match Result / UC-12 · Update Rating</div>
+</section>
+
+<!-- 10 LEADERBOARD -->
+<section class="screen" id="s10_leaderboard">
+  <div class="topbar">
+    <div class="logo"><div class="ball"></div><span>Hoop<b>Tac</b>Toe</span></div>
+    <div class="nav"><span>Play</span><span style="color:var(--text);font-weight:700">Leaderboard</span><span>Profile</span><span class="user"><span class="avatar">KB</span>kaanbk</span></div>
+  </div>
+  <div class="content">
+    <div style="display:flex;justify-content:space-between;align-items:end">
+      <div><div class="label">Rankings</div><h2 style="font-size:30px;margin-top:6px">Leaderboard</h2></div>
+      <div class="tabs"><span class="on">Easy</span><span>Medium</span><span>Hard</span></div>
+    </div>
+    <div class="card" style="margin-top:20px;overflow:hidden">
+      <table>
+        <tr><th style="width:70px">#</th><th>Player</th><th>Rating</th><th>Wins</th><th>Draws</th><th>Losses</th><th>Win rate</th></tr>
+        <tr><td>1</td><td><b>courtvision</b></td><td><b>1462</b></td><td>61</td><td>9</td><td>14</td><td>73%</td></tr>
+        <tr><td>2</td><td><b>splash_bro</b></td><td><b>1391</b></td><td>48</td><td>12</td><td>16</td><td>63%</td></tr>
+        <tr><td>3</td><td><b>fadeaway_44</b></td><td><b>1350</b></td><td>40</td><td>6</td><td>15</td><td>66%</td></tr>
+        <tr><td>4</td><td><b>boxscore</b></td><td><b>1288</b></td><td>35</td><td>8</td><td>19</td><td>56%</td></tr>
+        <tr><td>5</td><td><b>alleyoop</b></td><td><b>1231</b></td><td>29</td><td>5</td><td>17</td><td>57%</td></tr>
+        <tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="me"><td>18</td><td><b>kaanbk (you)</b></td><td><b>1140</b></td><td>15</td><td>3</td><td>6</td><td>63%</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">UC-13 · View Leaderboard</div>
+</section>
+
+<!-- 11 PROFILE -->
+<section class="screen" id="s11_profile">
+  <div class="topbar">
+    <div class="logo"><div class="ball"></div><span>Hoop<b>Tac</b>Toe</span></div>
+    <div class="nav"><span>Play</span><span>Leaderboard</span><span style="color:var(--text);font-weight:700">Profile</span><span class="user"><span class="avatar">KB</span>kaanbk</span></div>
+  </div>
+  <div class="content" style="display:grid;grid-template-columns:340px 1fr;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card" style="padding:24px;display:flex;gap:16px;align-items:center">
+        <div class="avatar" style="width:64px;height:64px;font-size:22px">KB</div>
+        <div><b style="font-size:20px">kaanbk</b><div style="color:var(--muted);font-size:13px">Member since Oct 2026</div></div>
+      </div>
+      <div class="card stat"><span class="label">Easy rating</span><b>1140</b></div>
+      <div class="card stat"><span class="label">Medium rating</span><b>1045</b></div>
+      <div class="card stat"><span class="label">Hard rating</span><b>1000</b></div>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <div style="padding:20px 20px 6px"><div class="label">Recent matches</div></div>
+      <table>
+        <tr><th>Date</th><th>Mode</th><th>Opponent</th><th>Result</th><th>Rating change</th></tr>
+        <tr><td>14 Oct 2026</td><td>Easy</td><td>hoopfan23</td><td class="w">Win</td><td class="w">+20</td></tr>
+        <tr><td>13 Oct 2026</td><td>Medium</td><td>boxscore</td><td class="l">Loss</td><td class="l">−15</td></tr>
+        <tr><td>13 Oct 2026</td><td>Medium</td><td>alleyoop</td><td class="d">Draw</td><td class="w">+5</td></tr>
+        <tr><td>12 Oct 2026</td><td>Easy</td><td>rookie_07</td><td class="w">Win</td><td class="w">+20</td></tr>
+        <tr><td>12 Oct 2026</td><td>Easy</td><td>splash_bro</td><td class="l">Loss</td><td class="l">−15</td></tr>
+        <tr><td>11 Oct 2026</td><td>Medium</td><td>fadeaway_44</td><td class="w">Win</td><td class="w">+20</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">UC-14 · View Profile and History</div>
+</section>
+</body>
+</html>

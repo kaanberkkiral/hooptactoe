@@ -1,0 +1,6 @@
+name: HoopTacToe Local
+values:
+  - key: baseUrl
+    value: 'https://localhost:7154'
+  - key: demoPassword
+    value: 

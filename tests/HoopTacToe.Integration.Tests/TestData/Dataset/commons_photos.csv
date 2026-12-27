@@ -1,0 +1,4 @@
+bbref_id,file,photo_url,author,license,license_url,source_url
+dragigo01,Goran Dragić.jpg,https://upload.example.test/dragic.jpg,"Jane Doe, Flickr",CC BY-SA 2.0,https://creativecommons.org/licenses/by-sa/2.0,https://commons.example.test/wiki/File:Goran_Dragi%C4%87.jpg
+paytoga01,Gary Payton.jpg,https://upload.example.test/payton.jpg,John Roe,CC BY 2.0,https://creativecommons.org/licenses/by/2.0,https://commons.example.test/wiki/File:Gary_Payton.jpg
+rolepl01,Role Player.jpg,https://upload.example.test/role.jpg,Unknown author,Public domain,,https://commons.example.test/wiki/File:Role_Player.jpg

@@ -1,0 +1,75 @@
+br_abbreviation,historical_name,franchise_code,franchise_name
+AND,Anderson Packers,,(defunct - ignored)
+ATL,Atlanta Hawks,ATL,Atlanta Hawks
+BAL,Baltimore Bullets,WAS,Washington Wizards
+BLB,Baltimore Bullets,,(defunct - ignored)
+BOS,Boston Celtics,BOS,Boston Celtics
+BRK,Brooklyn Nets,BKN,Brooklyn Nets
+BUF,Buffalo Braves,LAC,Los Angeles Clippers
+CAP,Capital Bullets,WAS,Washington Wizards
+CHA,Charlotte Bobcats,CHA,Charlotte Hornets
+CHH,Charlotte Hornets,CHA,Charlotte Hornets
+CHI,Chicago Bulls,CHI,Chicago Bulls
+CHO,Charlotte Hornets,CHA,Charlotte Hornets
+CHP,Chicago Packers,WAS,Washington Wizards
+CHS,Chicago Stags,,(defunct - ignored)
+CHZ,Chicago Zephyrs,WAS,Washington Wizards
+CIN,Cincinnati Royals,SAC,Sacramento Kings
+CLE,Cleveland Cavaliers,CLE,Cleveland Cavaliers
+CLR,Cleveland Rebels,,(defunct - ignored)
+DAL,Dallas Mavericks,DAL,Dallas Mavericks
+DEN,Denver Nuggets,DEN,Denver Nuggets
+DET,Detroit Pistons,DET,Detroit Pistons
+DNN,Denver Nuggets,,(defunct - ignored)
+DTF,Detroit Falcons,,(defunct - ignored)
+FTW,Fort Wayne Pistons,DET,Detroit Pistons
+GSW,Golden State Warriors,GSW,Golden State Warriors
+HOU,Houston Rockets,HOU,Houston Rockets
+IND,Indiana Pacers,IND,Indiana Pacers
+INJ,Indianapolis Jets,,(defunct - ignored)
+INO,Indianapolis Olympians,,(defunct - ignored)
+KCK,Kansas City Kings,SAC,Sacramento Kings
+KCO,Kansas City-Omaha Kings,SAC,Sacramento Kings
+LAC,Los Angeles Clippers,LAC,Los Angeles Clippers
+LAL,Los Angeles Lakers,LAL,Los Angeles Lakers
+MEM,Memphis Grizzlies,MEM,Memphis Grizzlies
+MIA,Miami Heat,MIA,Miami Heat
+MIL,Milwaukee Bucks,MIL,Milwaukee Bucks
+MIN,Minnesota Timberwolves,MIN,Minnesota Timberwolves
+MLH,Milwaukee Hawks,ATL,Atlanta Hawks
+MNL,Minneapolis Lakers,LAL,Los Angeles Lakers
+NJN,New Jersey Nets,BKN,Brooklyn Nets
+NOH,New Orleans Hornets,NOP,New Orleans Pelicans
+NOJ,New Orleans Jazz,UTA,Utah Jazz
+NOK,New Orleans/Oklahoma City Hornets,NOP,New Orleans Pelicans
+NOP,New Orleans Pelicans,NOP,New Orleans Pelicans
+NYK,New York Knicks,NYK,New York Knicks
+NYN,New York Nets,BKN,Brooklyn Nets
+OKC,Oklahoma City Thunder,OKC,Oklahoma City Thunder
+ORL,Orlando Magic,ORL,Orlando Magic
+PHI,Philadelphia 76ers,PHI,Philadelphia 76ers
+PHO,Phoenix Suns,PHX,Phoenix Suns
+PHW,Philadelphia Warriors,GSW,Golden State Warriors
+PIT,Pittsburgh Ironmen,,(defunct - ignored)
+POR,Portland Trail Blazers,POR,Portland Trail Blazers
+PRO,Providence Steamrollers,,(defunct - ignored)
+ROC,Rochester Royals,SAC,Sacramento Kings
+SAC,Sacramento Kings,SAC,Sacramento Kings
+SAS,San Antonio Spurs,SAS,San Antonio Spurs
+SDC,San Diego Clippers,LAC,Los Angeles Clippers
+SDR,San Diego Rockets,HOU,Houston Rockets
+SEA,Seattle SuperSonics,OKC,Oklahoma City Thunder
+SFW,San Francisco Warriors,GSW,Golden State Warriors
+SHE,Sheboygan Red Skins,,(defunct - ignored)
+STB,St. Louis Bombers,,(defunct - ignored)
+STL,St. Louis Hawks,ATL,Atlanta Hawks
+SYR,Syracuse Nationals,PHI,Philadelphia 76ers
+TOR,Toronto Raptors,TOR,Toronto Raptors
+TRH,Toronto Huskies,,(defunct - ignored)
+TRI,Tri-Cities Blackhawks,ATL,Atlanta Hawks
+UTA,Utah Jazz,UTA,Utah Jazz
+VAN,Vancouver Grizzlies,MEM,Memphis Grizzlies
+WAS,Washington Wizards,WAS,Washington Wizards
+WAT,Waterloo Hawks,,(defunct - ignored)
+WSB,Washington Bullets,WAS,Washington Wizards
+WSC,Washington Capitols,,(defunct - ignored)
