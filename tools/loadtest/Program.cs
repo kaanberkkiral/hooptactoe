@@ -144,7 +144,7 @@ internal sealed class Bot(string userName, Settings settings, Metrics metrics) :
             var seq = question.GetProperty("questionSeq").GetInt32();
             currentSeq = seq;
             var options = question.GetProperty("options");
-            // Hard: names with typos, so every answer runs the full fuzzy scan (the expensive path, NFR-P3).
+            // Hard: names with typos, so every answer is compared with every player (the expensive path, NFR-P3).
             var answer = settings.Mode == "Hard"
                 ? TypoNames[random.Next(TypoNames.Length)]
                 : options[random.Next(options.GetArrayLength())].GetProperty("key").GetString();

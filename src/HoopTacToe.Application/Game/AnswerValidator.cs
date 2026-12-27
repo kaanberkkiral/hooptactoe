@@ -1,4 +1,3 @@
-using HoopTacToe.Application.Abstractions;
 using HoopTacToe.Application.Players;
 using HoopTacToe.Domain.Enums;
 using Microsoft.Extensions.Options;
@@ -21,14 +20,13 @@ public interface IAnswerValidator
 /// Hard mode name rules (PROJECT.md §2):
 /// <list type="number">
 /// <item>An exact normalized name wins; namesakes count as one name, correct if any of them played for both teams.</item>
-/// <item>Otherwise the whole typed name is scored against every name; the best one at or above
-/// <see cref="GameOptions.NameMatchMinScore"/> is taken, so small typos are accepted.</item>
-/// <item>Ambiguous (no penalty): another name scores within <see cref="GameOptions.NameMatchAmbiguityMargin"/> of the best,
-/// or nothing matches but the text is part of a name (e.g. a surname alone), or the text is empty.</item>
+/// <item>Ambiguous (no penalty): the text is empty or only words of a longer name (e.g. a surname alone).</item>
+/// <item>Otherwise the name with the fewest typing mistakes is taken, up to <see cref="GameOptions.NameMaxTypos"/>
+/// (<see cref="TypoFinder"/>); two equally close names are ambiguous, so the game never guesses between them.</item>
 /// <item>Anything else is wrong.</item>
 /// </list>
 /// </summary>
-internal sealed class AnswerValidator(INameMatcher nameMatcher, IOptions<GameOptions> options) : IAnswerValidator
+internal sealed class AnswerValidator(IOptions<GameOptions> options) : IAnswerValidator
 {
     public AnswerCheck ValidateOption(GridCell cell, char optionKey)
     {
@@ -51,11 +49,21 @@ internal sealed class AnswerValidator(INameMatcher nameMatcher, IOptions<GameOpt
             return new AnswerCheck(AttemptOutcome.Ambiguous);
         }
 
-        var ambiguous = false;
-        var name = index.GetPlayersByName(query).Count > 0 ? query : BestFuzzyName(index, query, out ambiguous);
-        if (name is null)
+        var name = query;
+        if (index.GetPlayersByName(query).Count == 0)
         {
-            return new AnswerCheck(ambiguous || IsPartOfAName(index, query) ? AttemptOutcome.Ambiguous : AttemptOutcome.Wrong);
+            if (IsPartOfAName(index, query))
+            {
+                return new AnswerCheck(AttemptOutcome.Ambiguous);
+            }
+
+            var closest = TypoFinder.Closest(index.Names, query, options.Value.NameMaxTypos, out var ambiguous);
+            if (closest is null)
+            {
+                return new AnswerCheck(ambiguous ? AttemptOutcome.Ambiguous : AttemptOutcome.Wrong);
+            }
+
+            name = closest;
         }
 
         var namesakes = index.GetPlayersByName(name);
@@ -65,29 +73,14 @@ internal sealed class AnswerValidator(INameMatcher nameMatcher, IOptions<GameOpt
             : new AnswerCheck(AttemptOutcome.Wrong, namesakes[0].Id);
     }
 
-    /// <summary>The single best name above the threshold; null with <paramref name="ambiguous"/> when two names are too close.</summary>
-    private string? BestFuzzyName(PlayerIndex index, string query, out bool ambiguous)
-    {
-        var settings = options.Value;
-        var scored = index.Names
-            .Select(n => (Name: n, Score: nameMatcher.ScoreAtLeast(query, n, settings.NameMatchMinScore)))
-            .Where(s => s.Score >= settings.NameMatchMinScore)
-            .OrderByDescending(s => s.Score)
-            .Take(2)
-            .ToArray();
-
-        ambiguous = scored.Length == 2 && scored[0].Score - scored[1].Score <= settings.NameMatchAmbiguityMargin;
-        return scored.Length == 0 || ambiguous ? null : scored[0].Name;
-    }
-
-    /// <summary>Every typed word is a word of some player's name ("johnson", "magic").</summary>
+    /// <summary>Every typed word is a word of some longer name ("johnson", "magic").</summary>
     private static bool IsPartOfAName(PlayerIndex index, string query)
     {
         var words = query.Split(' ');
         return index.Names.Any(n =>
         {
             var nameWords = n.Split(' ');
-            return words.All(nameWords.Contains);
+            return nameWords.Length > words.Length && words.All(nameWords.Contains);
         });
     }
 }

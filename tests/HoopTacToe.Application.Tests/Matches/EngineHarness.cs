@@ -30,7 +30,7 @@ internal sealed class EngineHarness
             Grid,
             Enumerable.Range(5000, 9).ToList(),
             Index);
-        Engine = new MatchEngine(setup, Options, new AnswerValidator(new ExactMatcher(), Microsoft.Extensions.Options.Options.Create(Options)), new Random(seed));
+        Engine = new MatchEngine(setup, Options, new AnswerValidator(Microsoft.Extensions.Options.Options.Create(Options)), new Random(seed));
     }
 
     public GameOptions Options { get; }
@@ -125,11 +125,6 @@ internal sealed class EngineHarness
         }
 
         Outcome ??= output.Outcome;
-    }
-
-    private sealed class ExactMatcher : INameMatcher
-    {
-        public int Score(string normalizedQuery, string normalizedName) => normalizedQuery == normalizedName ? 100 : 0;
     }
 
     private sealed class RecordingClient(EngineHarness harness, int userId) : IMatchClient

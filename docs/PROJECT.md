@@ -21,8 +21,8 @@ column or diagonal wins. Three difficulty modes, each with its own matchmaking q
 - Medium/Hard: no well-known filter (Medium target may be any valid player; still prefer players with ≥1 season to avoid junk).
 - Distractor options must NOT be valid for the cell (ideally played for exactly one of the two teams, to make them plausible). They never share a name with a valid player, all options have distinct names, and in **Easy** the distractors are well-known players too (no photo needed).
 - Every cell of a generated grid has at least `MinCandidatesPerCell` (default **3**) valid answers; in Easy these must be well-known players with a photo.
-- Hard answers: the **full name** is required; accents, punctuation, case and word order are ignored and small typos are accepted (FuzzySharp token-sort score ≥ `NameMatchMinScore`, default 90). Namesakes count as one name (correct if any of them played for both teams).
-  **Ambiguous** answers get **no penalty** (the client asks for a more specific name): two different names score within `NameMatchAmbiguityMargin` (default 3) of each other, the text is only part of a name (e.g. a surname alone), or it is empty.
+- Hard answers: the **full name** is required; accents, punctuation, case and word order are ignored and small typos are accepted (the name with the fewest typing mistakes, at most `NameMaxTypos`, default 2, and one in names under ten letters; a missing, extra or wrong letter and two swapped letters are one mistake each). Namesakes count as one name (correct if any of them played for both teams).
+  **Ambiguous** answers get **no penalty** (the client asks for a more specific name): two names are equally close, the text is only part of a name (e.g. a surname alone), or it is empty.
 - The same NBA player may be the answer for several cells.
 - All durations, option counts, penalty and rating values are configuration (`GameOptions`, `RatingOptions`).
 

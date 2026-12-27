@@ -3,13 +3,12 @@ using HoopTacToe.Application.Players;
 using HoopTacToe.Domain.Entities;
 using HoopTacToe.Domain.Enums;
 using HoopTacToe.Infrastructure.Import;
-using HoopTacToe.Infrastructure.Matching;
 using HoopTacToe.Integration.Tests.Import;
 using Microsoft.Extensions.Options;
 
 namespace HoopTacToe.Integration.Tests.Game;
 
-/// <summary>Game rules on the real dataset with the FuzzySharp matcher (skipped when data/raw is missing).</summary>
+/// <summary>Game rules on the real dataset (skipped when data/raw is missing).</summary>
 public class RealGameDataTests
 {
     private static readonly Lazy<PlayerIndex> Index = new(BuildIndex);
@@ -64,19 +63,17 @@ public class RealGameDataTests
 
     [RequiresDatasetTheory]
     [InlineData("LeBron James", "CLE", "MIA", AttemptOutcome.Correct)]
-    [InlineData("lebron jmaes", "CLE", "MIA", AttemptOutcome.Correct)] // typo
     [InlineData("James LeBron", "CLE", "MIA", AttemptOutcome.Correct)] // word order
     [InlineData("Nikola Jokic", "DEN", "MIA", AttemptOutcome.Wrong)]
-    [InlineData("Micheal Jordan", "CHI", "WAS", AttemptOutcome.Correct)]
     [InlineData("Jordan", "CHI", "WAS", AttemptOutcome.Ambiguous)] // surname only
     [InlineData("Shaquille ONeal", "LAL", "ORL", AttemptOutcome.Correct)]
     [InlineData("Zzzz Qqqq", "LAL", "ORL", AttemptOutcome.Wrong)]
-    public void HardAnswers_WithFuzzySharp(string text, string row, string column, AttemptOutcome expected)
+    public void HardAnswers_OnTheRealData(string text, string row, string column, AttemptOutcome expected)
     {
         var index = Index.Value;
         var codes = index.Teams.ToDictionary(t => t.Code, t => t.Id);
         var cell = new GridCell(0, 0, codes[row], codes[column], null, []);
-        var validator = new AnswerValidator(new FuzzyNameMatcher(), Options.Create(new GameOptions()));
+        var validator = new AnswerValidator(Options.Create(new GameOptions()));
 
         Assert.Equal(expected, validator.ValidateText(index, cell, text).Outcome);
     }

@@ -37,17 +37,17 @@ public class PerformanceTests(ITestOutputHelper output)
     public void NameResolution_TakesLessThan100Milliseconds() // NFR-P3
     {
         var index = RealGameDataTests.RealIndex;
-        var validator = new AnswerValidator(new FuzzyNameMatcher(), Options.Create(new GameOptions()));
+        var validator = new AnswerValidator(Options.Create(new GameOptions()));
         var search = new PlayerSearchService(new FixedProvider(index), new FuzzyNameMatcher(), Options.Create(new AccountOptions()));
         var lal = index.Teams.Single(t => t.Code == "LAL").Id;
         var mia = index.Teams.Single(t => t.Code == "MIA").Id;
         var cell = new GridCell(0, 0, lal, mia, null, []);
 
-        // A typo forces the full fuzzy scan over every name: the slowest case.
+        // A typo forces a comparison with every name: the slowest case.
         var typo = Measure(() => validator.ValidateText(index, cell, "Shaquile O'Neil"));
         var exact = Measure(() => validator.ValidateText(index, cell, "LeBron James"));
         var suggest = Measure(() => search.Suggest("lebrn"));
-        Report("Hard answer, typo (full fuzzy scan)", typo);
+        Report("Hard answer, typo (compared with every name)", typo);
         Report("Hard answer, exact name", exact);
         Report("Name suggestions while typing", suggest);
 
@@ -61,7 +61,7 @@ public class PerformanceTests(ITestOutputHelper output)
     {
         var index = RealGameDataTests.RealIndex;
         var options = new GameOptions();
-        var validator = new AnswerValidator(new FuzzyNameMatcher(), Options.Create(options));
+        var validator = new AnswerValidator(Options.Create(options));
         var grid = new GridGenerator(new FixedProvider(index), new OptionBuilder(new Random(2)), Options.Create(options), new Random(2))
             .Generate(DifficultyMode.Hard);
         var setup = new MatchSetup(1, DifficultyMode.Hard,
@@ -78,7 +78,7 @@ public class PerformanceTests(ITestOutputHelper output)
             engine.Handle(new TimerInput(TimerKind.CoinFlip, 0), now);
             engine.Handle(new TimerInput(TimerKind.PickDeadline, 1), now); // opens question 1
 
-            // A wrong typed answer: validation with a full fuzzy scan plus the engine's bookkeeping.
+            // A wrong typed answer: validation against every name plus the engine's bookkeeping.
             var watch = Stopwatch.StartNew();
             engine.Handle(new SubmitAnswerInput(1, 1, "Nobody Withthisname"), now);
             times.Add(watch.Elapsed.TotalMilliseconds);

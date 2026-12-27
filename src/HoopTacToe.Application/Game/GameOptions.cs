@@ -39,11 +39,8 @@ public sealed class GameOptions
     /// </summary>
     public int MinCandidatesPerCell { get; set; } = 3;
 
-    /// <summary>Hard mode: lowest fuzzy score (0–100) of the whole typed name that still counts as that player.</summary>
-    public int NameMatchMinScore { get; set; } = 90;
-
-    /// <summary>Hard mode: two different names scoring within this margin of the best one make the answer ambiguous.</summary>
-    public int NameMatchAmbiguityMargin { get; set; } = 3;
+    /// <summary>Hard mode: most typing mistakes in a name that still counts as that player (names under ten letters: one).</summary>
+    public int NameMaxTypos { get; set; } = 2;
 
     public ModeOptions For(DifficultyMode mode) => mode switch
     {
@@ -83,9 +80,9 @@ public sealed class GameOptions
             yield return "MinCandidatesPerCell must be at least 1.";
         }
 
-        if (NameMatchMinScore is < 1 or > 100 || NameMatchAmbiguityMargin is < 0 or > 100)
+        if (NameMaxTypos is < 1 or > 3)
         {
-            yield return "NameMatchMinScore must be 1–100 and NameMatchAmbiguityMargin 0–100.";
+            yield return "NameMaxTypos must be 1–3.";
         }
     }
 }
